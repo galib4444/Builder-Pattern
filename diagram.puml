@@ -1,52 +1,66 @@
 @startuml
 skinparam classAttributeIconSize 0
-skinparam classFontStyle Bold
+skinparam roundcorner 20
+skinparam classBorderColor #333333
+skinparam classBackgroundColor white
+skinparam ArrowColor black
+skinparam classFontSize 12
+skinparam padding 5
+
+title <b><color:red><i>Builder pattern – Class diagram</i></color></b>
 
 interface ComputerBuilder {
-  +setCpu(cpu: String): ComputerBuilder
-  +setRam(ram: int): ComputerBuilder
-  +setStorage(storage: int): ComputerBuilder
-  +setGpu(gpu: String): ComputerBuilder
-  +setWifi(hasWifi: boolean): ComputerBuilder
-  +build(): Computer
+  + setCpu(cpu: String): ComputerBuilder
+  + setRam(ram: int): ComputerBuilder
+  + setStorage(storage: int): ComputerBuilder
+  + setGpu(gpu: String): ComputerBuilder
+  + setWifi(hasWifi: boolean): ComputerBuilder
+  + build(): Computer
 }
 
 class GamingComputerBuilder {
-  -cpu: String
-  -ram: int
-  -storage: int
-  -gpu: String
-  -hasWifi: boolean
-  +setCpu(cpu: String): ComputerBuilder
-  +setRam(ram: int): ComputerBuilder
-  +setStorage(storage: int): ComputerBuilder
-  +setGpu(gpu: String): ComputerBuilder
-  +setWifi(hasWifi: boolean): ComputerBuilder
-  +build(): Computer
+  - cpu: String
+  - ram: int
+  - storage: int
+  - gpu: String
+  - hasWifi: boolean
+  + setCpu(cpu: String): ComputerBuilder
+  + setRam(ram: int): ComputerBuilder
+  + setStorage(storage: int): ComputerBuilder
+  + setGpu(gpu: String): ComputerBuilder
+  + setWifi(hasWifi: boolean): ComputerBuilder
+  + build(): Computer
 }
 
 class Computer {
-  -cpu: String
-  -ram: int
-  -storage: int
-  -gpu: String
-  -hasWifi: boolean
-  +getCpu(): String
-  +getRam(): int
-  +getStorage(): int
-  +getGpu(): String
-  +isWifi(): boolean
-  +toString(): String
+  - cpu: String
+  - ram: int
+  - storage: int
+  - gpu: String
+  - hasWifi: boolean
+  + getCpu(): String
+  + getRam(): int
+  + getStorage(): int
+  + getGpu(): String
+  + isWifi(): boolean
+  + toString(): String
 }
 
 class Director {
-  -builder: ComputerBuilder
-  +Director(builder: ComputerBuilder)
-  +buildGamingComputer(): Computer
-  +buildOfficeComputer(): Computer
+  - builder: ComputerBuilder
+  + Director(builder: ComputerBuilder)
+  + buildGamingComputer(): Computer
+  + buildOfficeComputer(): Computer
+}
+
+class Main {
+  + main(): void
 }
 
 ComputerBuilder <|.. GamingComputerBuilder : implements
 GamingComputerBuilder ..> Computer : creates
-Director --> ComputerBuilder : uses
+Director -right-> ComputerBuilder : uses
+Director ..> Computer
+Main --> Director : uses
+
 @enduml

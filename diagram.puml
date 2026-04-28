@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+
+interface ComputerBuilder {
+  +setCpu(cpu: String): ComputerBuilder
+  +setRam(ram: int): ComputerBuilder
+  +setStorage(storage: int): ComputerBuilder
+  +setGpu(gpu: String): ComputerBuilder
+  +setWifi(hasWifi: boolean): ComputerBuilder
+  +build(): Computer
+}
+
+class GamingComputerBuilder {
+  -cpu: String
+  -ram: int
+  -storage: int
+  -gpu: String
+  -hasWifi: boolean
+  +setCpu(cpu: String): ComputerBuilder
+  +setRam(ram: int): ComputerBuilder
+  +setStorage(storage: int): ComputerBuilder
+  +setGpu(gpu: String): ComputerBuilder
+  +setWifi(hasWifi: boolean): ComputerBuilder
+  +build(): Computer
+}
+
+class Computer {
+  -cpu: String
+  -ram: int
+  -storage: int
+  -gpu: String
+  -hasWifi: boolean
+  +getCpu(): String
+  +getRam(): int
+  +getStorage(): int
+  +getGpu(): String
+  +isWifi(): boolean
+  +toString(): String
+}
+
+class Director {
+  -builder: ComputerBuilder
+  +Director(builder: ComputerBuilder)
+  +buildGamingComputer(): Computer
+  +buildOfficeComputer(): Computer
+}
+
+ComputerBuilder <|.. GamingComputerBuilder : implements
+GamingComputerBuilder ..> Computer : creates
+Director --> ComputerBuilder : uses
+@enduml
